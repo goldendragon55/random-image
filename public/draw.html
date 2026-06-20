@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Draw</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Upload</a>
+    <a href="draw.html">Draw</a>
+</nav>
+
+<div class="container">
+
+    <h1>Random Draw</h1>
+
+    <button id="spinBtn">
+        🎲 Spin
+    </button>
+
+    <br><br>
+
+    <img id="resultImage">
+
+</div>
+
+<script>
+
+document.getElementById("spinBtn")
+.addEventListener("click", async () => {
+
+    const btn = document.getElementById("spinBtn");
+
+    btn.innerText = "Spinning...";
+
+    setTimeout(async () => {
+
+        const res =
+        await fetch("/random-image");
+
+        const data =
+        await res.json();
+
+        document.getElementById(
+            "resultImage"
+        ).src = data.image;
+
+        btn.innerText = "🎲 Spin";
+
+    }, 2000);
+
+});
+
+</script>
+
+</body>
+</html>
